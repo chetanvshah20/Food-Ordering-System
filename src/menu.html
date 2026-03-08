@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Menu - FastFood</title>
+
+<link href="../css/style.css" rel="stylesheet" />
+<link href="../css/stylesheet.css" rel="stylesheet" />
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Header -->
+<header class="bg-white shadow-md p-4 flex items-center gap-3">
+
+<img src="../images/logo.svg" class="h-10">
+
+<span class="text-xl font-bold text-red-500">
+FastFood
+</span>
+
+</header>
+
+
+<div class="flex">
+
+<!-- Sidebar -->
+
+<div id="sidebar"
+class="w-64 bg-gray-900 text-white min-h-screen">
+
+<div class="p-4 text-xl font-bold border-b border-gray-700">
+Food Admin
+</div>
+
+<ul class="p-4 space-y-3">
+
+<li>
+<a href="../index.html"
+class="block hover:text-yellow-400">
+Home
+</a>
+</li>
+
+<li>
+<a href="about.html"
+class="block hover:text-yellow-400">
+About Us
+</a>
+</li>
+
+<li>
+<a href="menu.html"
+class="block text-yellow-400">
+Menu
+</a>
+</li>
+
+<li>
+<a href="cart.html"
+class="block hover:text-yellow-400">
+Cart
+</a>
+</li>
+
+<li>
+<a href="checkout.html"
+class="block hover:text-yellow-400">
+Checkout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- Main Content -->
+
+<div class="flex-1 p-8">
+
+<button onclick="toggleMenu()"
+class="bg-gray-800 text-white px-4 py-2 rounded mb-6">
+☰ Menu
+</button>
+
+
+<h1 class="text-3xl font-bold mb-6">
+Food Menu
+</h1>
+
+<div class="bg-white p-6 rounded-lg shadow">
+  <div id="menu">
+
+  </div>
+  <script src="/JS/data.js"></script>
+  <script src="/JS/menu.js"></script>
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("hidden")
+}
+
+</script>
+
+
+</body>
+</html>

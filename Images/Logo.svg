@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120">
+
+<!-- Background -->
+<rect width="500" height="120" rx="20" fill="#ff4d4d"></rect>
+
+<!-- Burger Icon -->
+<g transform="translate(25,30)">
+    
+<!-- Top Bun -->
+<ellipse cx="40" cy="20" rx="40" ry="18" fill="#f4a261"></ellipse>
+
+<!-- Sesame Seeds -->
+<circle cx="25" cy="15" r="2" fill="white"></circle>
+<circle cx="40" cy="12" r="2" fill="white"></circle>
+<circle cx="55" cy="15" r="2" fill="white"></circle>
+
+<!-- Lettuce -->
+<rect x="5" y="30" width="70" height="6" fill="#2ecc71"></rect>
+
+<!-- Patty -->
+<rect x="5" y="36" width="70" height="8" fill="#6b3f2b"></rect>
+
+<!-- Bottom Bun -->
+<ellipse cx="40" cy="50" rx="40" ry="12" fill="#e9c46a"></ellipse>
+
+</g>
+
+<!-- Text -->
+<text x="120" y="70" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="bold" fill="white">
+
+FASTFOOD
+
+</text>
+
+<!-- Tagline -->
+<text x="120" y="95" font-family="Arial" font-size="16" fill="#ffe8e8">
+
+Delicious &amp; Fresh
+
+</text>
+
+</svg>

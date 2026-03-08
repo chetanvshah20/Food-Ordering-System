@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cart - FastFood</title>
+
+<link href="../css/style.css" rel="stylesheet" />
+<link href="../css/stylesheet.css" rel="stylesheet" />
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Header -->
+<header class="bg-white shadow-md p-4 flex items-center gap-3">
+
+<img src="../images/logo.svg" class="h-10">
+
+<span class="text-xl font-bold text-red-500">
+FastFood
+</span>
+
+</header>
+
+
+<div class="flex">
+
+<!-- Sidebar -->
+
+<div id="sidebar"
+class="w-64 bg-gray-900 text-white min-h-screen">
+
+<div class="p-4 text-xl font-bold border-b border-gray-700">
+Food Admin
+</div>
+
+<ul class="p-4 space-y-3">
+
+<li>
+<a href="../index.html"
+class="block hover:text-yellow-400">
+Home
+</a>
+</li>
+
+<li>
+<a href="about.html"
+class="block hover:text-yellow-400">
+About Us
+</a>
+</li>
+
+<li>
+<a href="menu.html"
+class="block hover:text-yellow-400">
+Menu
+</a>
+</li>
+
+<li>
+<a href="cart.html"
+class="block hover:text-yellow-400">
+Cart
+</a>
+</li>
+
+<li>
+<a href="checkout.html"
+class="block text-yellow-400">
+Checkout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<div class="flex-1 p-8">
+<button onclick="toggleMenu()"
+class="bg-gray-800 text-white px-4 py-2 rounded mb-6">
+☰ Menu
+</button>
+<!-- Main Content -->
+
+<div class="bg-white p-6 rounded-lg shadow">
+
+<h1 class="text-3xl font-bold mb-6">
+  Check Out
+</h1>
+
+<div id="checkout"></div>
+
+<!-- Row 1 : Total -->
+<div class="flex gap-127 items-center mt-4 p-4 bg-gray-50 rounded-lg border">
+
+<div class="text-xl font-bold">
+Total
+</div>
+
+<div class="text-xl font-bold text-green-600">
+₹ <span id="total"></span>
+</div>
+
+</div>
+
+<!-- Row 2 : Payment options -->
+
+<div class="mt-6">
+
+<h2 class="font-bold mb-2">Select Payment Method</h2>
+
+<div class="flex gap-6">
+
+<label>
+<input type="radio" name="payment" value="cod" onclick="showPayment()">
+Cash on Delivery
+</label>
+
+<label>
+<input type="radio" name="payment" value="card" onclick="showPayment()">
+Credit / Debit Card
+</label>
+
+<label>
+<input type="radio" name="payment" value="upi" onclick="showPayment()">
+UPI Payment
+</label>
+
+</div>
+
+</div>
+
+<!-- Row 3 : Payment forms -->
+
+<div id="cardBox" class="payment-box mt-4 hidden">
+
+<h3 class="font-bold mb-2">Card Payment</h3>
+
+<input class="payment-input" placeholder="Card Number">
+
+<input class="payment-input" placeholder="Card Holder Name">
+
+<input class="payment-input" placeholder="Expiry Date">
+
+<input class="payment-input" placeholder="CVV">
+
+</div>
+
+<div id="upiBox" class="payment-box mt-4 hidden">
+
+<h3 class="font-bold mb-2">UPI Payment</h3>
+
+<input class="payment-input" placeholder="Enter UPI ID">
+
+</div>
+
+<div id="codBox" class="payment-box mt-4 hidden">
+
+<h3 class="font-bold mb-2">Cash on Delivery</h3>
+
+<p>You will pay when the order is delivered.</p>
+
+</div>
+
+<!-- Row 4 : Button Right -->
+
+<div class="flex justify-end mt-6">
+
+<button class="payment-button" onclick="payNow()">
+Payment Make
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../JS/checkout.js"></script>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("hidden")
+}
+
+function showPayment(){
+
+let method = document.querySelector('input[name="payment"]:checked').value
+
+document.getElementById("cardBox").style.display="none"
+document.getElementById("upiBox").style.display="none"
+document.getElementById("codBox").style.display="none"
+
+if(method==="card"){
+document.getElementById("cardBox").style.display="block"
+}
+
+if(method==="upi"){
+document.getElementById("upiBox").style.display="block"
+}
+
+if(method==="cod"){
+document.getElementById("codBox").style.display="block"
+}
+
+}
+
+function payNow(){
+
+let method = document.querySelector('input[name="payment"]:checked')
+
+if(!method){
+alert("Please select payment method")
+return
+}
+
+alert("Order placed using " + method.value)
+
+localStorage.removeItem("cart")
+
+}
+
+</script>
+
+
+</body>
+</html>
