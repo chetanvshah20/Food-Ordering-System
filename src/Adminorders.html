@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link href="../css/style.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Header -->
+<header class="bg-white shadow-md p-4 flex items-center gap-3 sticky top-0 z-50">
+
+<img src="../images/logo.svg" class="h-10">
+
+<span class="text-xl font-bold text-red-500">
+FastFood
+</span>
+
+</header>
+
+<div class="flex">
+
+<!-- Sidebar -->
+
+<div id="sidebar"
+class="w-64 bg-gray-900 text-white min-h-screen">
+
+<div class="p-4 text-xl font-bold border-b border-gray-700">
+Food Admin
+</div>
+
+<ul class="p-4 space-y-3">
+
+<li>
+<a href="Admindashboard.html"
+class="block hover:text-yellow-400">
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="Adminorders.html"
+class="block text-yellow-400">
+Orders
+</a>
+</li>
+
+<li>
+<a href="Adminmenu.html"
+class="block hover:text-yellow-400">
+Menu
+</a>
+</li>
+
+<li>
+<button onclick="logout()" class="text-red-400">
+Logout
+</button>
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="flex-1 p-8">
+
+<button onclick="toggleMenu()"
+class="bg-gray-800 text-white px-4 py-2 rounded mb-6">
+☰ Menu
+</button>
+
+<h1 class="text-3xl font-bold mb-6">
+Admin Order
+</h1>
+
+<!-- Dashboard Cards -->
+
+<div class="mb-4">
+
+<div class="bg-white p-6 shadow rounded-lg">
+<h3 class="text-gray-500">Order Details</h3>
+<div class="bg-white shadow rounded-lg p-4">
+
+<table class="w-full table-auto border border-gray-300">
+
+<thead class="bg-gray-800 text-white">
+<tr>
+
+<th class="px-4 py-3 border text-left">
+ID
+</th>
+
+<th class="px-4 py-3 border text-left">
+Customer
+</th>
+
+<th class="px-4 py-3 border text-left">
+Total
+</th>
+
+<th class="px-4 py-3 border text-left">
+Status
+</th>
+
+</tr>
+</thead>
+
+<tbody class="bg-white">
+
+<tr class="hover:bg-gray-50">
+<td class="px-4 py-2 border">1</td>
+<td class="px-4 py-2 border">Jhone</td>
+<td class="px-4 py-2 border">540</td>
+<td class="px-4 py-2 border text-green-600 font-semibold">
+Completed
+</td>
+</tr>
+
+<tr class="hover:bg-gray-50">
+<td class="px-4 py-2 border">2</td>
+<td class="px-4 py-2 border">Smith</td>
+<td class="px-4 py-2 border">750</td>
+<td class="px-4 py-2 border text-green-600 font-semibold">
+Completed
+</td>
+</tr>
+
+<tr class="hover:bg-gray-50">
+<td class="px-4 py-2 border">3</td>
+<td class="px-4 py-2 border">Aman</td>
+<td class="px-4 py-2 border text-red-600">280</td>
+<td class="px-4 py-2 border text-yellow-600 font-semibold">
+Pending
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("hidden")
+}
+
+function logout()
+{
+    localStorage.clear();
+    window.location.href = "/Login.html"
+}
+
+</script>
+</body>
+</html>
